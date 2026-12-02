@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import { getPosts } from '../../lib/posts';
+const posts = await getPosts();
+const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
+---
+<Base title="Blog" description="Notes on Python, LaTeX, bookbinding and the Ultima games.">
+  <p class="eyebrow">Blog</p>
+  <h1>Notes &amp; write-ups</h1>
+  <p class="lede">How-tos and deep dives, mostly about Python, LaTeX, bookbinding and the Ultima games.</p>
+  <ul class="pills" aria-label="Tags">
+    {tags.map((t) => <li><a class="pill" href={`/blog/tags/${encodeURIComponent(t)}/`}>{t}</a></li>)}
+  </ul>
+  <hr />
+  <PostList posts={posts} />
+</Base>

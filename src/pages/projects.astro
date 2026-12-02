@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import { themes, repoUrl } from '../data/repos';
+const total = themes.reduce((n, t) => n + t.repos.length, 0);
+---
+<Base title="Projects" description="Karl Jan Clinckspoor's open-source repositories, grouped by theme.">
+  <p class="eyebrow">Projects</p>
+  <h1>Open-source work</h1>
+  <p class="lede">{total} public repositories, grouped by theme. Everything is on <a href="https://github.com/KarlClinckspoor">GitHub</a>.</p>
+  <ul class="pills">{themes.map((t) => <li><a class="pill" href={`#${t.id}`}>{t.title}</a></li>)}</ul>
+
+  {themes.map((t) => (
+    <section id={t.id}>
+      <h2>{t.title}</h2>
+      <p class="muted">{t.blurb}</p>
+      <div class="grid wide">
+        {t.repos.map((r) => (
+          <div class="card">
+            <h3><a href={repoUrl(r.name)}>{r.name}</a></h3>
+            <p>{r.description}</p>
+            <div class="meta">
+              {r.language && <span><span class="dot" aria-hidden="true"></span>{r.language}</span>}
+              {r.live && <a href={r.live}>{r.live.startsWith('/') ? 'Read more' : 'Live site'} ↗</a>}
+              {r.archived && <span class="pill">archived</span>}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  ))}
+</Base>
+
+<style>
+  section { scroll-margin-top: 5rem; }
+  .card h3 a { text-decoration: none; word-break: break-word; }
+  .dot { display: inline-block; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--accent); margin-right: 0.35rem; opacity: 0.7; }
+</style>

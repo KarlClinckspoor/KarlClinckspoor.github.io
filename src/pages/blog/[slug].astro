@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import { render } from 'astro:content';
+import { getPosts, fmt, iso } from '../../lib/posts';
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+<Base title={post.data.title} description={post.data.description}>
+  <article>
+    <p class="eyebrow"><a href="/blog/">Blog</a>{post.date && <> · <time datetime={iso(post.date)}>{fmt(post.date)}</time></>}</p>
+    <h1>{post.data.title}</h1>
+    {post.data.description && <p class="lede">{post.data.description}</p>}
+    {post.data.tags.length > 0 && (
+      <ul class="pills">{post.data.tags.map((t) => <li><a class="pill" href={`/blog/tags/${encodeURIComponent(t)}/`}>{t}</a></li>)}</ul>
+    )}
+    <hr />
+    <div class="prose"><Content /></div>
+  </article>
+  <hr />
+  <p><a href="/blog/">← All posts</a></p>
+</Base>

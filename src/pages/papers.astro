@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import { papers } from '../data/papers';
+import { profiles } from '../data/cv';
+const sorted = [...papers].sort((a, b) => b.year - a.year);
+const topics = [...new Set(sorted.map((p) => p.topic))];
+const links = profiles.filter((p) => ['ORCID', 'Google Scholar', 'Scopus', 'Lattes'].includes(p.label));
+---
+<Base title="Papers" description="Journal articles and book chapters by Karl Jan Clinckspoor, with short summaries.">
+  <p class="eyebrow">Papers</p>
+  <h1>Publications</h1>
+  <p class="lede">Journal articles and book chapters, each with a short note on what it is about and what I did.</p>
+  <ul class="pills">{links.map((p) => <li><a class="pill" href={p.href}>{p.label}</a></li>)}</ul>
+
+  <div class="filter" role="group" aria-label="Filter by topic">
+    <button type="button" data-topic="all" aria-pressed="true">All ({sorted.length})</button>
+    {topics.map((t) => (
+      <button type="button" data-topic={t} aria-pressed="false">{t} ({sorted.filter((p) => p.topic === t).length})</button>
+    ))}
+  </div>
+
+  <div id="papers">
+    {sorted.map((p) => (
+      <article class="paper" data-topic={p.topic}>
+        <h3><a href={p.url}>{p.title}</a></h3>
+        <div class="venue"><span class="year-tag">{p.year}</span> · {p.venue}{p.kind === 'chapter' && ' · book chapter'}</div>
+        <p>{p.summary}</p>
+        <ul class="pills">
+          <li><a class="pill" href={p.url}>{p.url.includes('doi.org') ? 'DOI' : 'Link'}</a></li>
+          {p.data && <li><a class="pill" href={p.data}>Data</a></li>}
+          <li><span class="pill" style="background:none;border:1px solid var(--line);color:var(--muted)">{p.topic}</span></li>
+        </ul>
+      </article>
+    ))}
+  </div>
+
+  <h2>Theses</h2>
+  <ul>
+    <li><a href="/assets/pdfs/Clinckspoor_KJ_doutorado.pdf">PhD thesis (2019, Portuguese)</a>: structure, thermodynamics and kinetics of wormlike micelles in binary aqueous solvents.</li>
+    <li><a href="/assets/pdfs/Clinckspoor_KJ_mestrado.pdf">MSc dissertation (2015, Portuguese)</a>: the structural role of cinnamate-derived cosolutes in cationic wormlike micelles.</li>
+  </ul>
+</Base>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.filter button');
+  const items = document.querySelectorAll<HTMLElement>('#papers .paper');
+  buttons.forEach((b) =>
+    b.addEventListener('click', () => {
+      const topic = b.dataset.topic;
+      buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      items.forEach((el) => (el.hidden = topic !== 'all' && el.dataset.topic !== topic));
+    }),
+  );
+</script>

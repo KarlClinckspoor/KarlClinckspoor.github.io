@@ -1,0 +1,22 @@
+---
+import { fmt, iso, type Post } from '../lib/posts';
+interface Props { posts: Post[]; showTags?: boolean }
+const { posts, showTags = true } = Astro.props;
+---
+<ul class="post-list">
+  {posts.map((p) => (
+    <li>
+      <time datetime={iso(p.date)}>{fmt(p.date)}</time>
+      <div>
+        <a class="title" href={`/blog/${p.slug}/`}>{p.data.title}</a>
+        {p.data.draft && <span class="pill">draft</span>}
+        {p.data.description && <p>{p.data.description}</p>}
+        {showTags && p.data.tags.length > 0 && (
+          <ul class="pills">
+            {p.data.tags.map((t) => <li><a class="pill" href={`/blog/tags/${encodeURIComponent(t)}/`}>{t}</a></li>)}
+          </ul>
+        )}
+      </div>
+    </li>
+  ))}
+</ul>

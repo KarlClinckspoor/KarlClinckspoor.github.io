@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import { headline, experience, education, techniques, programming, languages, profiles, type Entry } from '../data/cv';
+import { papers } from '../data/papers';
+const articles = papers.filter((p) => p.kind === 'article').length;
+const chapters = papers.filter((p) => p.kind === 'chapter').length;
+const sections: [string, Entry[]][] = [['Experience', experience], ['Education', education]];
+---
+<Base title="CV" description="Curriculum vitae of Karl Jan Clinckspoor.">
+  <p class="eyebrow">Curriculum vitae</p>
+  <h1>Karl Jan Clinckspoor</h1>
+  <p class="lede">{headline}</p>
+  <ul class="pills">{profiles.map((p) => <li><a class="pill" href={p.href}>{p.label}</a></li>)}</ul>
+
+  {sections.map(([name, entries]) => (
+    <section>
+      <h2>{name}</h2>
+      <ol class="timeline">
+        {entries.map((e) => (
+          <li class={e.todo ? 'todo' : undefined}>
+            <div class="when">{e.when}</div>
+            <div>
+              <h3>{e.title}</h3>
+              <p class="org">{e.org}</p>
+              {e.bullets && <ul>{e.bullets.map((b) => <li>{b}</li>)}</ul>}
+              {e.links && <p class="pills" style="margin-top:.6rem">{e.links.map((l) => <a class="pill" href={l.href}>{l.label}</a>)}</p>}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+  ))}
+
+  <h2>Publications</h2>
+  <p>{articles} journal articles and {chapters} book chapter. <a href="/papers/">Full list with short summaries →</a></p>
+
+  <h2>Techniques</h2>
+  <div class="grid">
+    {techniques.map((t) => (
+      <div class="card">
+        <h3>{t.group}</h3>
+        <ul class="plain">{t.items.map((i) => <li>{i}</li>)}</ul>
+      </div>
+    ))}
+  </div>
+
+  <h2>Programming</h2>
+  <table>
+    <tbody>
+      {programming.map((p) => (
+        <tr><th scope="row">{p.name}</th><td>{p.level}</td><td class="muted">{p.note}</td></tr>
+      ))}
+    </tbody>
+  </table>
+  <p class="muted">Most of my research code is confidential. Public work is on the <a href="/projects/">projects page</a>.
+  I have also written 75+ answers on <a href="https://stackoverflow.com/users/8310295/k-cl">Stack Overflow</a>.</p>
+
+  <h2>Languages</h2>
+  <ul class="pills">{languages.map((l) => <li class="pill">{l.name}: {l.level}</li>)}</ul>
+</Base>
+
+<style>
+  .plain { margin: 0.4rem 0 0; padding-left: 1.1rem; font-size: 0.93rem; }
+  .plain li { margin: 0.15rem 0; }
+  li.todo { padding-inline: 0.6rem; }
+  th { font-weight: 600; white-space: nowrap; }
+</style>

@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import { getPosts } from '../lib/posts';
+import { papers } from '../data/papers';
+import { themes, repoUrl } from '../data/repos';
+import { headline } from '../data/cv';
+
+const posts = (await getPosts()).slice(0, 3);
+const articleCount = papers.filter((p) => p.kind === 'article').length;
+const repoCount = themes.reduce((n, t) => n + t.repos.length, 0);
+const featured = ['UltimaCartographer', 'UltimaUnderworldEditorAvalonia', 'Rheology']
+  .map((name) => themes.flatMap((t) => t.repos).find((r) => r.name === name)!)
+  .filter(Boolean);
+---
+<Base>
+  <section class="hero">
+    <p class="eyebrow">Hi, I’m Karl</p>
+    <h1>Physical chemist, researcher &amp; programmer.</h1>
+    <p class="lede">{headline}</p>
+    <p>
+      I did my MSc and PhD on wormlike micelles at Unicamp, then spent several years on enhanced oil
+      recovery: biopolymers, core flooding, NMR and tomography. I write a lot of Python, and in my spare
+      time I take apart and rebuild classic Ultima games.
+    </p>
+    <div class="btn-row">
+      <a class="btn primary" href="/cv/">Read my CV</a>
+      <a class="btn" href="/papers/">{articleCount} papers</a>
+      <a class="btn" href="/projects/">{repoCount} open-source projects</a>
+    </div>
+  </section>
+
+  <h2>Selected projects</h2>
+  <div class="grid wide">
+    {featured.map((r) => (
+      <a class="card card-link" href={r.live ?? repoUrl(r.name)}>
+        <h3>{r.name}</h3>
+        <p>{r.description}</p>
+      </a>
+    ))}
+  </div>
+  <p><a href="/projects/">All projects by theme →</a></p>
+
+  <h2>Recent writing</h2>
+  <PostList posts={posts} showTags={false} />
+  <p><a href="/blog/">All posts →</a></p>
+</Base>
+
+<style>
+  .hero { padding-block: 1.5rem 0.5rem; }
+  .hero h1 { font-size: clamp(2.2rem, 5.5vw, 3.2rem); max-width: 20ch; }
+  .card-link { text-decoration: none; color: inherit; transition: border-color 0.15s, transform 0.15s; }
+  .card-link:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .card-link h3 { color: var(--accent); word-break: break-word; }
+</style>
