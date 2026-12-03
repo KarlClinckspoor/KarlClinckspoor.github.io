@@ -5,12 +5,32 @@ export type Paper = {
   kind: 'article' | 'chapter';
   url: string;
   data?: string;
-  topic: 'Enhanced oil recovery & reservoirs' | 'Wormlike micelles & surfactants' | 'Biomedical' | 'Surfaces';
+  topic: 'Electrochemical sensors' | 'Enhanced oil recovery & reservoirs' | 'Wormlike micelles & surfactants' | 'Biomedical' | 'Surfaces';
   summary: string;
 };
 
 // Newest first. Add new papers to the top of the list.
 export const papers: Paper[] = [
+  {
+    year: 2026,
+    title: 'Switchable Electrode-Enabled High-Density Two-Dimensional Chips: A Simple, Generalizable Approach to Yield High-Throughput Electrochemical Analyses',
+    venue: 'ACS Sensors',
+    kind: 'article',
+    url: 'https://doi.org/10.1021/acssensors.5c03049',
+    topic: 'Electrochemical sensors',
+    summary:
+      'Dense two-dimensional chips with switchable electrodes, which let many electrochemical measurements run on a single chip. A simple design that generalises to other high-throughput analyses.',
+  },
+  {
+    year: 2023,
+    title: 'Influence of isopropanol on the rheological behavior of wormlike micelles',
+    venue: 'Tenside Surfactants Detergents',
+    kind: 'article',
+    url: 'https://doi.org/10.1515/tsd-2023-2501',
+    topic: 'Wormlike micelles & surfactants',
+    summary:
+      'How adding isopropanol changes the rheology of wormlike micelles, continuing the solvent-effects theme of my PhD. Written with Rami Abdel-Rahem and Heinz Hoffmann.',
+  },
   {
     year: 2022,
     title: 'Mechanical Degradation of Biopolymers for Enhanced Oil Recovery Applications',

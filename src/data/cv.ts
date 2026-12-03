@@ -15,23 +15,42 @@ export const headline =
 
 export const experience: Entry[] = [
   {
-    when: '20XX – present',
-    title: 'Current position (to be filled in)',
-    org: 'Organisation',
-    todo: true,
-    bullets: ['Placeholder: send me your current role and it goes here.'],
+    when: 'Sep 2026 – present',
+    title: 'Technical Development Specialist',
+    org: 'Brazilian Center for Research in Energy and Materials (CNPEM), Campinas',
   },
   {
-    when: 'Jun 2019 – 20XX',
+    when: 'Feb 2023 – Sep 2026',
+    title: 'Technological Development Analyst',
+    org: 'Brazilian Center for Research in Energy and Materials (CNPEM), Campinas',
+    bullets: ['Data analysis and research.'],
+  },
+  {
+    when: 'Jun 2019 – Dec 2022',
     title: 'Researcher',
-    org: 'LABORE, oil reservoir research group',
+    org: 'LABORE/CEPETRO, Unicamp (via Funcamp)',
     bullets: [
+      'Worked with polymers, gels, surfactants, oils, brines and drilling muds.',
       'Lead researcher on a Shell-funded project on biopolymers for enhanced oil recovery.',
       'Earlier, on a Petrobras-funded project: designed two triggerable fluids for lost-circulation remediation.',
       'Wrote two in-house Python packages that analyse core flooding, tomography and rheology data. The larger one has several thousand lines and hundreds of unit tests.',
       'Automated repetitive analyses, raising throughput for one of them from 1 dataset in 2 days to 10+ per day.',
       'Literature review, papers, grant proposals and reviewing, presentations, internal tutorials, training and mentoring.',
     ],
+  },
+  {
+    when: 'Mar 2017 – Dec 2018',
+    title: 'Consultant',
+    org: 'School of Medical Sciences (FCM), Unicamp',
+    bullets: [
+      'Developed rheology methods for biological samples (cystic fibrosis sputum), with scripts that automated the fitting of hundreds of measurements.',
+    ],
+  },
+  {
+    when: 'Aug – Sep 2017',
+    title: 'Visiting PhD student',
+    org: 'Interdisciplinary Nanoscience Center (iNANO), Aarhus University, Denmark',
+    bullets: ['Time-resolved SAXS on the formation kinetics of wormlike micelles, with Prof. Jan Skov Pedersen.'],
   },
 ];
 
@@ -51,7 +70,7 @@ export const education: Entry[] = [
     ],
   },
   {
-    when: '– 2015',
+    when: '2013 – 2015',
     title: 'MSc in Chemistry (Physical Chemistry)',
     org: 'Institute of Chemistry, University of Campinas (Unicamp)',
     bullets: [
@@ -64,10 +83,9 @@ export const education: Entry[] = [
     ],
   },
   {
-    when: '20XX – 20XX',
-    title: 'Undergraduate degree (to be confirmed)',
-    org: 'Institution',
-    todo: true,
+    when: '2009 – 2012',
+    title: 'BSc in Chemistry',
+    org: 'University of Campinas (Unicamp)',
   },
 ];
 
@@ -80,12 +98,7 @@ export const techniques: { group: string; items: string[] }[] = [
 
 export const programming: { name: string; level: string; note?: string }[] = [
   { name: 'Python', level: 'Advanced', note: 'numpy, pandas, scipy, matplotlib, Jupyter; packaging and testing' },
-  { name: 'C# / .NET', level: 'Intermediate', note: 'Avalonia desktop apps (Underworld and Ultima IX editors)' },
-  { name: 'C & x86 assembly', level: 'Intermediate', note: 'byte-exact DOS game decompilation' },
-  { name: 'TypeScript / JavaScript', level: 'Intermediate', note: 'static client-side web apps' },
-  { name: 'MATLAB', level: 'Intermediate' },
-  { name: 'LaTeX', level: 'Advanced' },
-  { name: 'git / GitHub', level: 'Daily use' },
+  { name: 'Agentic coding', level: 'Daily use', note: 'building and maintaining software with Claude (Claude Code)' },
 ];
 
 export const languages: { name: string; level: string }[] = [

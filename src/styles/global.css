@@ -130,9 +130,9 @@ a.pill:hover { filter: brightness(0.95); }
 
 /* Timeline (CV) */
 .timeline { list-style: none; margin: 0; padding: 0; }
-.timeline > li { display: grid; grid-template-columns: 9rem 1fr; gap: 0.3rem 1.4rem; padding: 1.1rem 0; border-top: 1px solid var(--line); }
+.timeline > li { display: grid; grid-template-columns: 10.5rem 1fr; gap: 0.3rem 1.4rem; padding: 1.1rem 0; border-top: 1px solid var(--line); }
 .timeline > li:first-child { border-top: 0; }
-.timeline .when { color: var(--muted); font-size: 0.9rem; padding-top: 0.15rem; font-variant-numeric: tabular-nums; }
+.timeline .when { color: var(--muted); font-size: 0.88rem; white-space: nowrap; padding-top: 0.15rem; font-variant-numeric: tabular-nums; }
 .timeline h3 { margin: 0; }
 .timeline .org { color: var(--muted); margin: 0.1rem 0 0.4rem; }
 .timeline ul { margin: 0.4rem 0 0; padding-left: 1.1rem; }
