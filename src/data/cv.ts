@@ -15,15 +15,18 @@ export const headline =
 
 export const experience: Entry[] = [
   {
-    when: 'Sep 2026 – present',
+    when: 'Feb 2023 – present',
     title: 'Technical Development Specialist',
     org: 'Brazilian Center for Research in Energy and Materials (CNPEM), Campinas',
-  },
-  {
-    when: 'Feb 2023 – Sep 2026',
-    title: 'Technological Development Analyst',
-    org: 'Brazilian Center for Research in Energy and Materials (CNPEM), Campinas',
-    bullets: ['Data analysis and research.'],
+    bullets: [
+      'Technical Development Specialist since Sep 2026; Technological Development Analyst from Feb 2023 to Sep 2026.',
+      'In-line droplet size distributions using microfluidics and microscopy with differential image analysis.',
+      'Reproducible injectivity loss and recovery experiments using microfluidic chips and stabilizer-free crude oil emulsions.',
+      'Core flooding and tomography data analysis.',
+      'Arduino-based data acquisition for pressure and temperature sensors, and DAQ software for control and monitoring.',
+      'Hardware design with Autodesk Inventor and 3D printing; flow simulation with Ansys Fluent.',
+      'Frequentist and Bayesian statistics: design of experiments, bootstrapping, curve fitting, and linear and Monte Carlo error propagation.',
+    ],
   },
   {
     when: 'Jun 2019 – Dec 2022',
@@ -90,10 +93,10 @@ export const education: Entry[] = [
 ];
 
 export const techniques: { group: string; items: string[] }[] = [
-  { group: 'Reservoir & porous media', items: ['Two-phase core flooding', 'Medical X-ray tomography (density, Zeff, porosity, pore statistics)', 'Low-field NMR (pore size distributions, wettability)'] },
-  { group: 'Soft matter', items: ['Rheology (steady and oscillatory)', 'SAXS', 'Light scattering (DLS, SLS)', 'Isothermal titration calorimetry', 'DSC', 'Densimetry'] },
-  { group: 'Spectroscopy & other', items: ['High-field NMR', 'UV-Vis, NIR', 'Time-resolved fluorescence', 'X-ray diffraction'] },
-  { group: 'Data & chemometrics', items: ['Design of experiments', 'PCA, HCA', 'Multivariate regression'] },
+  { group: 'Reservoir & porous media', items: ['Two-phase core flooding', 'Microfluidic chips (injectivity, emulsions)', 'Medical X-ray tomography (density, Zeff, porosity, pore statistics)', 'Low-field NMR (pore size distributions, wettability)'] },
+  { group: 'Soft matter & characterization', items: ['Rheology (steady and oscillatory)', 'Droplet sizing by microscopy and image analysis', 'SAXS, light scattering (DLS, SLS)', 'Isothermal titration calorimetry, DSC', 'NMR (high field), UV-Vis, NIR', 'Time-resolved fluorescence, X-ray diffraction', 'Densimetry'] },
+  { group: 'Instrumentation & engineering', items: ['Arduino data acquisition (pressure, temperature)', 'DAQ control and monitoring software', 'CAD with Autodesk Inventor', '3D printing', 'CFD with Ansys Fluent'] },
+  { group: 'Statistics & chemometrics', items: ['Frequentist and Bayesian analysis', 'Design of experiments', 'Bootstrapping, curve fitting', 'Linear and Monte Carlo error propagation', 'PCA, HCA, multivariate regression'] },
 ];
 
 export const programming: { name: string; level: string; note?: string }[] = [
@@ -104,9 +107,9 @@ export const programming: { name: string; level: string; note?: string }[] = [
 export const languages: { name: string; level: string }[] = [
   { name: 'Portuguese', level: 'Native' },
   { name: 'English', level: 'Fluent' },
-  { name: 'Spanish', level: 'Intermediate' },
+  { name: 'Spanish', level: 'Beginner' },
   { name: 'German', level: 'Beginner' },
-  { name: 'Mandarin Chinese', level: 'Learning' },
+  { name: 'Chinese', level: 'Beginner' },
 ];
 
 export const profiles = [
