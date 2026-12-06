@@ -11,7 +11,7 @@ export type Entry = {
 };
 
 export const headline =
-  'Physical chemist (PhD) working on colloids, polymers and interfaces, and on the software that turns lab data into answers.';
+  'Physical chemist (PhD) working with microfluidics, injectivity and CO₂ injection. I create laboratory procedures, software and hardware that turn data into answers and insights.';
 
 export const experience: Entry[] = [
   {
@@ -20,9 +20,11 @@ export const experience: Entry[] = [
     org: 'Brazilian Center for Research in Energy and Materials (CNPEM), Campinas',
     bullets: [
       'Technical Development Specialist since Sep 2026; Technological Development Analyst from Feb 2023 to Sep 2026.',
+      'Sole developer of a PETROBRAS partnership project and co-developer of another, cutting man-hours and waste and raising data quality in core-flooding experiments through microfluidics.',
+      'Designed, built, tested and validated two micro/mesofluidic core-flooding setups, and wrote standardized protocols from extensive testing. Delivered setups and protocols; patent under review.',
       'In-line droplet size distributions using microfluidics and microscopy with differential image analysis.',
       'Reproducible injectivity loss and recovery experiments using microfluidic chips and stabilizer-free crude oil emulsions.',
-      'Core flooding and tomography data analysis.',
+      'Core flooding and µCT data analysis.',
       'Arduino-based data acquisition for pressure and temperature sensors, and DAQ software for control and monitoring.',
       'Hardware design with Autodesk Inventor and 3D printing; flow simulation with Ansys Fluent.',
       'Frequentist and Bayesian statistics: design of experiments, bootstrapping, curve fitting, and linear and Monte Carlo error propagation.',
@@ -35,7 +37,8 @@ export const experience: Entry[] = [
     bullets: [
       'Worked with polymers, gels, surfactants, oils, brines and drilling muds.',
       'Lead researcher on a Shell-funded project on biopolymers for enhanced oil recovery.',
-      'Earlier, on a Petrobras-funded project: designed two triggerable fluids for lost-circulation remediation.',
+      'Earlier, on a Petrobras-funded project: designed two triggerable fluids for lost-circulation remediation. Delivered two loss-prevention fluid formulations and tested six biopolymers for EOR.',
+      'Implemented low-field NMR techniques for pore-size distributions and gelation-time monitoring, and novel rheological tests; standardized protocols.',
       'Wrote two in-house Python packages that analyse core flooding, tomography and rheology data. The larger one has several thousand lines and hundreds of unit tests.',
       'Automated repetitive analyses, raising throughput for one of them from 1 dataset in 2 days to 10+ per day.',
       'Literature review, papers, grant proposals and reviewing, presentations, internal tutorials, training and mentoring.',
@@ -93,7 +96,7 @@ export const education: Entry[] = [
 ];
 
 export const techniques: { group: string; items: string[] }[] = [
-  { group: 'Reservoir & porous media', items: ['Two-phase core flooding', 'Microfluidic chips (injectivity, emulsions)', 'Medical X-ray tomography (density, Zeff, porosity, pore statistics)', 'Low-field NMR (pore size distributions, wettability)'] },
+  { group: 'Reservoir & porous media', items: ['Two-phase core flooding', 'CO₂ injection', 'Microfluidic chips (injectivity, emulsion injection)', 'Medical X-ray CT at LABORE (density, Zeff, porosity, pore statistics)', 'µCT at CNPEM', 'Low-field NMR (pore size distributions, wettability)'] },
   { group: 'Soft matter & characterization', items: ['Rheology (steady and oscillatory)', 'Droplet sizing by microscopy and image analysis', 'SAXS, light scattering (DLS, SLS)', 'Isothermal titration calorimetry, DSC', 'NMR (high field), UV-Vis, NIR', 'Time-resolved fluorescence, X-ray diffraction', 'Densimetry'] },
   { group: 'Instrumentation & engineering', items: ['Arduino data acquisition (pressure, temperature)', 'DAQ control and monitoring software', 'CAD with Autodesk Inventor', '3D printing', 'CFD with Ansys Fluent'] },
   { group: 'Statistics & chemometrics', items: ['Frequentist and Bayesian analysis', 'Design of experiments', 'Bootstrapping, curve fitting', 'Linear and Monte Carlo error propagation', 'PCA, HCA, multivariate regression'] },
@@ -101,6 +104,7 @@ export const techniques: { group: string; items: string[] }[] = [
 
 export const programming: { name: string; level: string; note?: string }[] = [
   { name: 'Python', level: 'Advanced', note: 'numpy, pandas, scipy, matplotlib, Jupyter; packaging and testing' },
+  { name: 'C#', level: 'Personal projects', note: 'desktop and command-line tools (see projects)' },
   { name: 'Agentic coding', level: 'Daily use', note: 'building and maintaining software with Claude (Claude Code)' },
 ];
 
