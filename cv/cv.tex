@@ -1,0 +1,104 @@
+\documentclass[10pt,a4paper]{article}
+
+% ---- Machine-readable PDF: real text, Unicode mapping, tagged-friendly metadata ----
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=1.7cm,top=1.3cm,bottom=1.2cm]{geometry}
+\usepackage{microtype}
+\usepackage[shortlabels]{enumitem}
+\usepackage[explicit]{titlesec}
+\usepackage{xcolor}
+\usepackage[hidelinks,
+  pdftitle={Curriculum Vitae -- Karl Jan Clinckspoor},
+  pdfauthor={Karl Jan Clinckspoor},
+  pdfsubject={Curriculum vitae},
+  pdfkeywords={colloids, polymers, rheology, core flooding, microfluidics, data analysis, Python},
+  pdflang={en}]{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+\definecolor{accent}{HTML}{1F3A5F}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\pagestyle{empty}
+
+\titleformat{\section}{\large\bfseries\color{accent}}{}{0pt}{#1}[\vspace{-0.6em}\rule{\linewidth}{0.5pt}]
+\titlespacing*{\section}{0pt}{1.1em}{0.5em}
+\setlist[itemize]{leftmargin=1.2em,itemsep=1pt,topsep=2pt,parsep=0pt}
+
+% \entry{dates}{title}{organisation}
+\newcommand{\entry}[3]{\medskip\par\noindent{\bfseries #2}\hfill #1\par\noindent{\itshape #3}\par\nopagebreak}
+
+\begin{document}
+
+{\LARGE\bfseries\color{accent} Karl Jan Clinckspoor}\par\medskip
+Campinas, Brazil \textbar{}
+\href{mailto:karl970@gmail.com}{karl970@gmail.com} \textbar{}
+\href{https://www.linkedin.com/in/karl-clinckspoor-7522b56a/}{LinkedIn} \textbar{}
+\href{https://github.com/KarlClinckspoor}{GitHub} \textbar{}
+\href{https://karlclinckspoor.github.io/}{karlclinckspoor.github.io}\par
+ORCID \href{https://orcid.org/0000-0002-0916-2773}{0000-0002-0916-2773} \textbar{}
+\href{https://scholar.google.com/citations?user=fjQ_aXUAAAAJ}{Google Scholar} \textbar{}
+\href{https://www.scopus.com/authid/detail.uri?authorId=55220196200}{Scopus} \textbar{}
+\href{http://lattes.cnpq.br/6890909681073402}{Lattes}
+
+\section{Profile}
+Physical chemist (PhD) working with microfluidics, injectivity and CO\textsubscript{2} injection. Creates laboratory procedures, software and hardware
+that turn data into answers and insights.% \emph{Seeking:} Local R\&D roles, remote data analysis work.
+
+\section{Experience}
+
+\entry{Feb 2023 -- present}{Technical Development Specialist}{Brazilian Center for Research in Energy and Materials (CNPEM), LNNano, Campinas}
+\emph{Technological Development Analyst from Feb 2023 to Sep 2026; Specialist since Sep 2026.}
+\begin{itemize}
+  \item Sole developer of a PETROBRAS partnership project and co-developer of another, cutting man-hours and waste
+        and raising data quality in core-flooding experiments through microfluidics. 
+  \item Designed, built, tested and validated two micro/mesofluidic core-flooding setups; wrote standardized
+        protocols from extensive testing. Delivered setups and protocols; \textbf{patent under review}.
+  \item In-line droplet size distributions (microfluidics, microscopy, differential image analysis); reproducible
+        injectivity loss and recovery experiments with microfluidic chips and stabilizer-free crude oil emulsions.
+  \item Arduino-based data acquisition and DAQ software; hardware design with Autodesk Inventor and 3D printing;
+        flow simulation with Ansys Fluent; core-flooding and \textmu CT data analysis.
+  \item Frequentist and Bayesian statistics: design of experiments, bootstrapping, curve fitting, linear and
+        Monte Carlo error propagation.
+\end{itemize}
+
+\entry{Jun 2019 -- Dec 2022}{Researcher}{LABORE/CEPETRO, State University of Campinas (Unicamp), via Funcamp}
+\begin{itemize}
+  \item Lead researcher on a Shell-funded project on biopolymers for enhanced oil recovery; earlier, on a
+        Petrobras-funded project on lost-circulation fluids. Delivered two triggerable loss-prevention fluid
+        formulations and tested six biopolymers for EOR.
+  \item Implemented low-field NMR techniques for pore-size distributions and gelation-time monitoring, and novel rheological tests; standardized protocols.
+  \item Author of Python packages for core-flooding, tomography and rheological data analyses.
+  \item Literature review, papers, grant proposals and reviewing, presentations, internal tutorials, mentoring.
+\end{itemize}
+
+\section{Education}
+\textbf{BSc} in Chemistry (2009--2012), \textbf{MSc} in Chemistry (2013--2015) and \textbf{PhD} in Sciences
+(2015--2019, Physical Chemistry; Colloids and Surfaces), all at the Institute of Chemistry, University of Campinas
+(Unicamp). Advisor for both graduate degrees: Prof.\ Edvaldo Sabadini. MSc dissertation (in Portuguese; main paper: \href{https://doi.org/10.1007/s00396-015-3672-y}{doi:10.1007/s00396-015-3672-y}): \href{https://karlclinckspoor.github.io/assets/pdfs/Clinckspoor_KJ_mestrado.pdf}{\emph{Rheology, photochemistry
+and structure of wormlike micelles formed from cinnamate derivatives}}. PhD thesis (in Portuguese; main paper: \href{https://doi.org/10.1016/j.jcis.2018.01.024}{doi:10.1016/j.jcis.2018.01.024}): \href{https://karlclinckspoor.github.io/assets/pdfs/Clinckspoor_KJ_doutorado.pdf}{\emph{Structural, thermodynamic
+and kinetic study on the formation and interaction of wormlike micelles in binary aqueous systems}}. Visiting PhD
+student at iNANO, Aarhus University, Denmark (2017).
+
+\section{Skills}
+\begin{itemize}
+  \item \textbf{Research and data analysis:} experimental design; Bayesian and frequentist statistics; chemometrics;
+        2D and 3D image analysis; model fitting; thorough documentation and detailed protocols.
+  \item \textbf{Techniques:} two-phase core flooding; microfluidics; emulsion injection; CO\textsubscript{2} injection; rheology; low-field NMR; X-ray tomography (\textmu CT);
+        dynamic light scattering (DLS).
+  \item \textbf{Programming and making:} Python (advanced), C\#; Arduino and electronics;
+        CAD (Autodesk Inventor); 3D printing; agentic coding tools (Claude Code).
+  \item \textbf{Soft skills:} public speaking; precise writing; tutoring and mentoring.
+  \item \textbf{Languages:} Portuguese (native); English (fluent); Spanish, German, Chinese (beginner).
+\end{itemize}
+
+\section{Publications}
+12 journal articles and 1 book chapter on wormlike micelles, biopolymers for enhanced oil recovery, lost-circulation
+gels and electrochemical sensors, including \href{https://doi.org/10.1021/acssensors.5c03049}{\emph{ACS Sensors} (2026)},
+\href{https://doi.org/10.2118/209579-PA}{\emph{SPE Journal} (2022)} and
+\href{https://doi.org/10.1016/j.petrol.2021.109687}{\emph{J.\ Petroleum Science and Engineering} (2021)}. Full list:
+\href{https://karlclinckspoor.github.io/papers/}{karlclinckspoor.github.io/papers}.
+
+\end{document}

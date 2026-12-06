@@ -10,6 +10,7 @@ const sections: [string, Entry[]][] = [['Experience', experience], ['Education',
   <p class="eyebrow">Curriculum vitae</p>
   <h1>Karl Jan Clinckspoor</h1>
   <p class="lede">{headline}</p>
+  <p><a class="btn primary" href="/assets/pdfs/Karl_Jan_Clinckspoor_CV.pdf">Download CV as PDF (1 page)</a></p>
   <ul class="pills">{profiles.map((p) => <li><a class="pill" href={p.href}>{p.label}</a></li>)}</ul>
 
   {sections.map(([name, entries]) => (
